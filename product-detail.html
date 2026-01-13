@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ShopEase Kenya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        /* Product Detail Specific Styles */
+        .product-detail {
+            padding: 2rem 0;
+        }
+        
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .product-images {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            cursor: zoom-in;
+        }
+        
+        .image-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .thumbnail {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--primary-color);
+        }
+        
+        .product-info {
+            padding: 1rem 0;
+        }
+        
+        .product-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .rating-stars {
+            color: #fbbf24;
+        }
+        
+        .rating-count {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .current-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .original-price {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+        
+        .discount-badge {
+            background: var(--error-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .product-description {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+        
+        .product-options {
+            margin-bottom: 2rem;
+        }
+        
+        .option-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .option-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .color-option:hover,
+        .color-option.active {
+            border-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        .size-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .size-option {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-primary);
+        }
+        
+        .size-option:hover,
+        .size-option.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: fit-content;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .product-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .meta-item i {
+            color: var(--primary-color);
+        }
+        
+        .product-share {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-share {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-icon:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Tabs */
+        .product-tabs {
+            margin-top: 3rem;
+        }
+        
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+        
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Reviews */
+        .reviews-section {
+            margin-bottom: 2rem;
+        }
+        
+        .review-form {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+        }
+        
+        .review-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .review-content {
+            flex: 1;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .review-name {
+            font-weight: 600;
+        }
+        
+        .review-date {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .review-text {
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        
+        /* Related Products */
+        .related-products {
+            margin-top: 4rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .product-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-card-body {
+            padding: 1rem;
+        }
+        
+        .product-card-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .product-card-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .product-images {
+                position: static;
+            }
+            
+            .main-image {
+                height: 300px;
+            }
+            
+            .product-title {
+                font-size: 1.5rem;
+            }
+            
+            .current-price {
+                font-size: 1.5rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .product-meta {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-nav {
+                overflow-x: auto;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Jumia-style Top Bar -->
+<div style="background: #2563eb; color: white; padding: 0.5rem 0; font-size: 0.875rem;">
+  <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>Sell on ShopEase Kenya</div>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <span><i class="fas fa-shipping-fast"></i> Free Delivery</span>
+      <span><i class="fas fa-headset"></i> 24/7 Support</span>
+      <span><i class="fas fa-shield-alt"></i> Secure Payment</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Navigation -->
+<header style="background: white; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 4px rgba(0,0,0,0.08);">
+  <div class="container">
+    <div style="display: flex; align-items: center; padding: 1rem 0; gap: 2rem;">
+      <!-- Logo -->
+      <div style="font-size: 2rem; font-weight: 700; color: #2563eb; cursor: pointer;" onclick="window.location.href='index.html'">
+        ShopEase<span style="color: #111827;">Kenya</span>
+      </div>
+      
+      <!-- Search Bar -->
+      <div style="flex: 1; max-width: 600px; position: relative;">
+        <div style="display: flex; align-items: center; border: 2px solid #2563eb; border-radius: 4px; background: white;">
+          <select style="border: none; background: transparent; padding: 0.75rem; color: #6b7280; font-size: 0.875rem; outline: none;">
+            <option>All</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Home & Kitchen</option>
+            <option>Sports</option>
+          </select>
+          <input type="text" 
+                 placeholder="Search products, brands and categories..." 
+                 style="flex: 1; border: none; padding: 0.75rem; outline: none; font-size: 0.875rem;">
+          <button style="background: #2563eb; color: white; border: none; padding: 0.75rem 1.5rem; cursor: pointer; font-weight: 600;">
+            <i class="fas fa-search"></i> SEARCH
+          </button>
+        </div>
+      </div>
+      
+      <!-- Account Actions -->
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <div style="text-align: center; cursor: pointer;" onclick="window.location.href='account.html'">
+          <i class="fas fa-user-circle" style="font-size: 1.5rem; color: #6b7280;"></i>
+          <div style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">Account</div>
+        </div>
+        
+        <div style="text-align: center; cursor: pointer; position: relative;" onclick="window.location.href='wishlist.html'">
+          <i class="fas fa-heart" style="font-size: 1.5rem; color: #6b7280;"></i>
+          <div style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">Wishlist</div>
+          <span class="wishlist-count" style="position: absolute; top: -8px; right: -8px; background: #2563eb; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600;">0</span>
+        </div>
+        
+        <div style="text-align: center; cursor: pointer; position: relative;" onclick="window.location.href='cart.html'">
+          <i class="fas fa-shopping-cart" style="font-size: 1.5rem; color: #6b7280;"></i>
+          <div style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">Cart</div>
+          <span class="cart-count" style="position: absolute; top: -8px; right: -8px; background: #2563eb; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600;">0</span>
+        </div>
+      </div>
+    </div>
+    
+      </div>
+</header>
+
+    <!-- Main Content -->
+    <main class="product-detail">
+        <div class="container">
+            <div class="product-container">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <img id="mainImage" class="main-image" src="" alt="">
+                    <div class="image-thumbnails" id="thumbnails"></div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1 class="product-title" id="productTitle"></h1>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-count">(24 reviews)</span>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="current-price" id="currentPrice"></span>
+                        <span class="original-price" id="originalPrice"></span>
+                        <span class="discount-badge" id="discountBadge"></span>
+                    </div>
+                    
+                    <div class="product-description" id="productDescription"></div>
+                    
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label class="option-label">Color:</label>
+                            <div class="color-options" id="colorOptions"></div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label class="option-label">Size:</label>
+                            <div class="size-options" id="sizeOptions"></div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label class="option-label">Quantity:</label>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" onclick="updateQuantity(-1)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="10">
+                                <button class="quantity-btn" onclick="updateQuantity(1)">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-lg" onclick="addToCart()">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-outline btn-lg" onclick="addToWishlist()">
+                            <i class="far fa-heart"></i>
+                            Add to Wishlist
+                        </button>
+                    </div>
+                    
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Free shipping on orders over Ksh 5,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-undo"></i>
+                            <span>30-day return policy</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-lock"></i>
+                            <span>Secure checkout</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>In stock - Ready to ship</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-share">
+                        <span>Share:</span>
+                        <div class="social-share">
+                            <a href="#" class="social-icon" title="Share on Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-icon" title="Share on Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon" title="Share on WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="#" class="social-icon" title="Share via Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="showTab('description')">Description</button>
+                    <button class="tab-btn" onclick="showTab('specifications')">Specifications</button>
+                    <button class="tab-btn" onclick="showTab('reviews')">Reviews (24)</button>
+                </div>
+                
+                <div class="tab-content active" id="description-tab">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Product Description</h3>
+                            <p id="fullDescription"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="specifications-tab">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Specifications</h3>
+                            <div id="specifications"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="reviews-tab">
+                    <div class="card">
+                        <div class="card-body">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <h3>Customer Reviews</h3>
+                                <a href="reviews.html" class="btn btn-outline btn-sm">
+                                    <i class="fas fa-external-link-alt"></i> View All Reviews
+                                </a>
+                            </div>
+                            <div id="reviewsContainer">
+                                <!-- Reviews will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="reviews-tab">
+                    <div class="reviews-section">
+                        <div class="review-form">
+                            <h3>Write a Review</h3>
+                            <form onsubmit="submitReview(event)">
+                                <div class="form-group">
+                                    <label class="form-label">Rating</label>
+                                    <div class="rating-input">
+                                        <i class="fas fa-star" data-rating="1"></i>
+                                        <i class="fas fa-star" data-rating="2"></i>
+                                        <i class="fas fa-star" data-rating="3"></i>
+                                        <i class="fas fa-star" data-rating="4"></i>
+                                        <i class="fas fa-star" data-rating="5"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Your Review</label>
+                                    <textarea class="form-control" rows="4" placeholder="Share your experience with this product..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit Review</button>
+                            </form>
+                        </div>
+                        
+                        <div id="reviewsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2 class="section-title">Related Products</h2>
+                <div class="products-grid" id="relatedProducts"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #1c1c1c; color: white; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container">
+            <div style="text-align: center;">
+                <p>&copy; 2024 ShopEase Kenya. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/shared.js"></script>
+    <script>
+        // Get products from main page
+        const allProducts = [
+            {id:1,name:"Smart Watch",price:1500,category:"electronics",label:"New",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/69/2538771/1.jpg?9883"]},
+            {id:2,name:"Bluetooth Headphones",price:2000,category:"electronics",label:"Hot",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/14/9423523/1.jpg?8208"]},
+            {id:3,name:"Android Smartphone",price:20000,category:"electronics",label:"Discount",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/03/3579423/1.jpg?4968"]},
+            {id:4,name:"Laptop Backpack",price:900,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/97/2843523/1.jpg?3193"]},
+            {id:5,name:"Bluetooth Speaker",price:1200,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/40/3923523/1.jpg?9858"]},
+            {id:6,name:"Wireless Mouse",price:600,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/86/2617523/1.jpg?0901"]},
+            {id:7,name:"Keyboard",price:1400,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/38/5915501/1.jpg?5771"]},
+            {id:8,name:"Power Bank",price:2500,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/23/7696742/1.jpg?0380"]},
+            {id:9,name:"Earbuds",price:450,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/01/9176113/1.jpg?4511"]},
+            {id:10,name:"Smart TV",price:16700,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/64/0098213/1.jpg?7945"]},
+            {id:11,name:"Sneakers",price:1000,category:"fashion",label:"Hot",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/02/6645203/1.jpg?5798"]},
+            {id:12,name:"Handbag",price:2500,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/65/9545523/1.jpg?3037"]},
+            {id:13,name:"Shirt",price:350,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/44/643274/1.jpg?6572"]},
+            {id:14,name:"Dress",price:750,category:"fashion",label:"New",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/14/590243/1.jpg?2733"]},
+            {id:15,name:"Jeans",price:1400,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/37/7893603/1.jpg?1986"]},
+            {id:16,name:"Hoodie",price:1000,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/42/946934/1.jpg?4411"]},
+            {id:17,name:"Leather Shoes",price:1900,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/96/8889423/1.jpg?1293"]},
+            {id:18,name:"Cap",price:250,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/73/6639323/1.jpg?0017"]},
+            {id:19,name:"Sandals",price:850,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/18/0784292/1.jpg?7724"]},
+            {id:20,name:"Belt",price:350,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/65/2928522/1.jpg?6312"]},
+            {id:21,name:"Electric Kettle",price:550,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/29/5727503/1.jpg?9396"]},
+            {id:22,name:"Blender",price:1700,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/80/3727503/1.jpg?5728"]},
+            {id:23,name:"Gas Cooker",price:18999,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/46/9162523/1.jpg?6610"]},
+            {id:24,name:"Cookware Set",price:8000,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/60/1908523/1.jpg?9852"]},
+            {id:25,name:"Rice Cooker",price:6500,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/68/8502813/1.jpg?2730"]},
+            {id:26,name:"Sofa Set",price:30000,category:"home",images:["https://pictures-kenya.jijistatic.com/80940659_MzAwLTQwMC05OTBhMzkyYTk2LTE.webp"]},
+            {id:27,name:"Coffee Table",price:7500,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/21/7982523/1.jpg?4180"]},
+            {id:28,name:"Wall Clock",price:800,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/76/9518523/1.jpg?2550"]},
+            {id:29,name:"Lamp",price:2499,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/78/0420752/1.jpg?1292"]},
+            {id:30,name:"Carpet",price:2999,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/76/3843823/1.jpg?8345"]},
+            {id:31,name:"Curtains",price:1500,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/83/4711803/1.jpg?7792"]},
+            {id:32,name:"Office Chair",price:6500,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/45/2136713/1.jpg?0620"]},
+            {id:33,name:"Desk",price:5500,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/19/0134523/1.jpg?6025"]},
+            {id:34,name:"Mirror",price:250,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/38/5357523/1.jpg?9096"]},
+            {id:35,name:"Bookshelf",price:1200,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/74/1217503/1.jpg?1789"]},
+            {id:36,name:"Dining Table",price:15000,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/56/2560623/1.jpg?8814"]},
+            {id:37,name:"Vacuum Cleaner",price:5000,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/62/2075523/1.jpg?4802"]},
+            {id:38,name:"Air Fryer",price:4000,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/89/8647523/1.jpg?8128"]},
+            {id:39,name:"Juicer",price:1000,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/41/8906523/1.jpg?4761"]},
+            {id:40,name:"Microwave Oven",price:7500,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/84/1528813/1.jpg?8753"]}
+        ];
+
+        let currentProduct = null;
+        let selectedColor = null;
+        let selectedSize = null;
+        let currentQuantity = 1;
+
+        // Generate comprehensive product details based on category
+        function generateProductDetails(product) {
+            const categoryDetails = {
+                electronics: {
+                    description: `High-quality ${product.name} with advanced features and reliable performance. Perfect for your everyday needs with cutting-edge technology.`,
+                    fullDescription: `Experience the ultimate in electronic innovation with this premium ${product.name}. Designed with precision engineering and built to last, this device combines style with functionality. Whether you're a tech enthusiast or looking for reliable everyday electronics, this product delivers exceptional performance and value. Features include advanced connectivity options, energy-efficient design, and user-friendly interface that makes operation effortless.`,
+                    colors: ['Black', 'White', 'Silver', 'Blue'],
+                    sizes: ['Standard'],
+                    specifications: {
+                        'Brand': 'TechPro',
+                        'Model': product.name,
+                        'Warranty': '1 Year Manufacturer Warranty',
+                        'Origin': 'Imported',
+                        'Power Source': 'Electric',
+                        'Connectivity': 'Bluetooth 5.0, USB-C',
+                        'Material': 'Premium Plastic & Metal',
+                        'Weight': 'Varies by model',
+                        'Dimensions': 'Standard Size'
+                    },
+                    reviews: [
+                        { name: 'John M.', rating: 5, comment: 'Excellent product! Great quality and fast delivery.' },
+                        { name: 'Sarah K.', rating: 4, comment: 'Good value for money. Works as expected.' },
+                        { name: 'David L.', rating: 5, comment: 'Amazing quality! Highly recommend this product.' }
+                    ]
+                },
+                fashion: {
+                    description: `Stylish and comfortable ${product.name} perfect for any occasion. Made with high-quality materials for durability and comfort.`,
+                    fullDescription: `Elevate your style with this fashionable ${product.name}. Crafted from premium materials with attention to detail, this piece combines comfort with contemporary design. Perfect for casual outings, work environments, or special occasions. The versatile design ensures it complements various outfits while providing all-day comfort. Easy to care for and maintain, this item is a must-have addition to your wardrobe.`,
+                    colors: ['Black', 'White', 'Blue', 'Red', 'Gray'],
+                    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+                    specifications: {
+                        'Brand': 'FashionHub',
+                        'Material': 'Premium Cotton/Polyester Blend',
+                        'Care': 'Machine Washable',
+                        'Origin': 'Imported',
+                        'Fit': 'Regular Fit',
+                        'Season': 'All Season',
+                        'Style': 'Contemporary',
+                        'Weight': 'Lightweight'
+                    },
+                    reviews: [
+                        { name: 'Emily R.', rating: 5, comment: 'Perfect fit! Love the quality and style.' },
+                        { name: 'Michael T.', rating: 4, comment: 'Good quality, fits as expected.' },
+                        { name: 'Lisa W.', rating: 5, comment: 'Excellent product! Will buy again.' }
+                    ]
+                },
+                kitchen: {
+                    description: `Professional-grade ${product.name} designed for modern kitchens. Efficient, durable, and easy to use for all your cooking needs.`,
+                    fullDescription: `Transform your cooking experience with this professional-grade ${product.name}. Engineered for performance and durability, this kitchen essential combines innovative features with user-friendly design. Whether you're a professional chef or home cook, you'll appreciate the precision engineering and thoughtful design. Energy-efficient operation ensures cost savings while delivering consistent results. Easy to clean and maintain for long-lasting performance.`,
+                    colors: ['Stainless Steel', 'Black', 'White'],
+                    sizes: ['Compact', 'Standard', 'Large'],
+                    specifications: {
+                        'Brand': 'KitchenPro',
+                        'Material': 'Stainless Steel',
+                        'Power': '220V',
+                        'Capacity': 'Varies by model',
+                        'Warranty': '2 Years',
+                        'Energy Rating': 'A+',
+                        'Safety Features': 'Overheat Protection',
+                        'Cleaning': 'Easy Clean Surface'
+                    },
+                    reviews: [
+                        { name: 'Maria G.', rating: 5, comment: 'Excellent kitchen appliance! Makes cooking so much easier.' },
+                        { name: 'Robert H.', rating: 4, comment: 'Good quality, works perfectly.' },
+                        { name: 'Anna L.', rating: 5, comment: 'Best purchase! Highly recommend.' }
+                    ]
+                },
+                home: {
+                    description: `Elegant and functional ${product.name} perfect for modern home decor. Combines style with practicality for your living space.`,
+                    fullDescription: `Enhance your living space with this beautifully designed ${product.name}. Meticulously crafted to blend functionality with aesthetic appeal, this piece adds sophistication to any room. Built with high-quality materials for durability and designed to complement various interior styles. Easy to assemble and maintain, this item offers both visual appeal and practical storage solutions. Perfect for modern homes seeking elegance and functionality.`,
+                    colors: ['Natural Wood', 'White', 'Black', 'Brown', 'Gray'],
+                    sizes: ['Small', 'Medium', 'Large'],
+                    specifications: {
+                        'Brand': 'HomeStyle',
+                        'Material': 'Premium Wood/Metal',
+                        'Assembly': 'Required',
+                        'Weight Capacity': 'Varies by model',
+                        'Care': 'Easy Clean',
+                        'Style': 'Modern',
+                        'Room': 'Living Room/Bedroom',
+                        'Package Includes': 'All Hardware'
+                    },
+                    reviews: [
+                        { name: 'James K.', rating: 5, comment: 'Beautiful piece! Perfect for my home.' },
+                        { name: 'Nancy P.', rating: 4, comment: 'Good quality, looks great.' },
+                        { name: 'Tom S.', rating: 5, comment: 'Excellent product! Very satisfied.' }
+                    ]
+                }
+            };
+
+            return categoryDetails[product.category] || categoryDetails.electronics;
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProduct();
+            loadRelatedProducts();
+            setupImageZoom();
+            setupRatingInput();
+        });
+
+        // Load product data
+        function loadProduct() {
+            const productId = parseInt(utils.getUrlParam('id')) || 1;
+            currentProduct = allProducts.find(p => p.id === productId) || allProducts[0];
+            
+            if (!currentProduct) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Update page title
+            document.title = `${currentProduct.name} - ShopEase Kenya`;
+
+            // Generate product details based on category
+            const productDetails = generateProductDetails(currentProduct);
+
+            // Load product details
+            document.getElementById('productTitle').textContent = currentProduct.name;
+            document.getElementById('currentPrice').textContent = utils.formatCurrency(currentProduct.price);
+            
+            // Handle original price and discount
+            if (currentProduct.originalPrice) {
+                document.getElementById('originalPrice').textContent = utils.formatCurrency(currentProduct.originalPrice);
+                document.getElementById('originalPrice').style.display = 'inline-block';
+                const discount = Math.round(((currentProduct.originalPrice - currentProduct.price) / currentProduct.originalPrice) * 100);
+                document.getElementById('discountBadge').textContent = `${discount}% OFF`;
+                document.getElementById('discountBadge').style.display = 'inline-block';
+            } else {
+                document.getElementById('originalPrice').style.display = 'none';
+                document.getElementById('discountBadge').style.display = 'none';
+            }
+            
+            document.getElementById('productDescription').textContent = productDetails.description;
+            document.getElementById('fullDescription').textContent = productDetails.fullDescription;
+
+            // Load images
+            loadImages();
+
+            // Load options
+            loadColorOptions(productDetails.colors);
+            loadSizeOptions(productDetails.sizes);
+
+            // Load specifications
+            loadSpecifications(productDetails.specifications);
+
+            // Load reviews
+            loadReviews(productDetails.reviews);
+        }
+
+        // Load product images
+        function loadImages() {
+            const mainImage = document.getElementById('mainImage');
+            const thumbnails = document.getElementById('thumbnails');
+
+            // Set main image
+            mainImage.src = currentProduct.images[0];
+            mainImage.alt = currentProduct.name;
+
+            // Create thumbnails
+            currentProduct.images.forEach((image, index) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.src = image;
+                thumbnail.alt = `${currentProduct.name} - Image ${index + 1}`;
+                thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
+                thumbnail.onclick = () => selectImage(index);
+                thumbnails.appendChild(thumbnail);
+            });
+        }
+
+        // Select image
+        function selectImage(index) {
+            const mainImage = document.getElementById('mainImage');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+
+            mainImage.src = currentProduct.images[index];
+            
+            thumbnails.forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+
+        // Load color options
+        function loadColorOptions(colors) {
+            const container = document.getElementById('colorOptions');
+            container.innerHTML = '';
+            
+            colors.forEach((color, index) => {
+                const button = document.createElement('button');
+                button.className = `color-option ${index === 0 ? 'active' : ''}`;
+                button.style.backgroundColor = getColorCode(color);
+                button.title = color;
+                button.onclick = () => selectColor(color, button);
+                container.appendChild(button);
+            });
+            
+            selectedColor = colors[0];
+        }
+
+        // Load size options
+        function loadSizeOptions(sizes) {
+            const container = document.getElementById('sizeOptions');
+            container.innerHTML = '';
+            
+            sizes.forEach((size, index) => {
+                const button = document.createElement('button');
+                button.className = `size-option ${index === 0 ? 'active' : ''}`;
+                button.textContent = size;
+                button.onclick = () => selectSize(size, button);
+                container.appendChild(button);
+            });
+            
+            selectedSize = sizes[0];
+        }
+
+        // Select color
+        function selectColor(color, element) {
+            selectedColor = color;
+            document.querySelectorAll('.color-option').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Select size
+        function selectSize(size, element) {
+            selectedSize = size;
+            document.querySelectorAll('.size-option').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Update quantity
+        function updateQuantity(change) {
+            const input = document.getElementById('quantity');
+            const newValue = parseInt(input.value) + change;
+            
+            if (newValue >= 1 && newValue <= 10) {
+                input.value = newValue;
+                currentQuantity = newValue;
+            }
+        }
+
+        // Add to cart
+        function addToCart() {
+            const product = {
+                ...currentProduct,
+                selectedColor,
+                selectedSize,
+                quantity: currentQuantity
+            };
+            
+            shopease.cartManager.addItem(product, currentQuantity);
+            shopease.utils.showNotification(`${currentProduct.name} added to cart!`, 'success');
+        }
+
+        // Load specifications
+        function loadSpecifications(specifications) {
+            const container = document.getElementById('specifications');
+            container.innerHTML = '';
+            
+            Object.entries(specifications).forEach(([key, value]) => {
+                const row = document.createElement('div');
+                row.style.cssText = 'display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color);';
+                row.innerHTML = `
+                    <span style="font-weight: 600;">${key}:</span>
+                    <span>${value}</span>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // Load reviews
+        function loadReviews(reviews) {
+            const container = document.getElementById('reviewsContainer');
+            container.innerHTML = '';
+            
+            reviews.forEach(review => {
+                const reviewElement = createReviewElement(review);
+                container.appendChild(reviewElement);
+            });
+        }
+
+        // Create review element
+        function createReviewElement(review) {
+            const div = document.createElement('div');
+            div.className = 'review-item';
+            div.innerHTML = `
+                <div class="review-avatar">${review.name.charAt(0)}</div>
+                <div class="review-content">
+                    <div class="review-header">
+                        <span class="review-name">${review.name}</span>
+                        <span class="review-date">${new Date().toLocaleDateString()}</span>
+                    </div>
+                    <div class="rating-stars">
+                        ${generateStars(review.rating)}
+                    </div>
+                    <p class="review-text">${review.comment}</p>
+                </div>
+            `;
+            return div;
+        }
+
+        // Generate star rating HTML
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            return stars;
+        }
+
+        // Submit review
+        function submitReview(event) {
+            event.preventDefault();
+            
+            const user = shopease.userManager.getCurrentUser();
+            if (!user) {
+                shopease.utils.showNotification('Please login to write a review', 'warning');
+                return;
+            }
+            
+            shopease.utils.showNotification('Review submitted successfully!');
+            event.target.reset();
+        }
+
+        // Show tab
+        function showTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+
+        // Load related products
+        function loadRelatedProducts() {
+            const container = document.getElementById('relatedProducts');
+            container.innerHTML = '';
+            
+            // Get related products based on category
+            const related = allProducts
+                .filter(p => p.category === currentProduct.category && p.id !== currentProduct.id)
+                .slice(0, 4);
+            
+            // If less than 4 products in same category, add products from other categories
+            if (related.length < 4) {
+                const additionalProducts = allProducts
+                    .filter(p => p.category !== currentProduct.category && p.id !== currentProduct.id)
+                    .slice(0, 4 - related.length);
+                related.push(...additionalProducts);
+            }
+            
+            related.forEach(product => {
+                const card = createProductCard(product);
+                container.appendChild(card);
+            });
+        }
+
+        // Create product card
+        function createProductCard(product) {
+            const div = document.createElement('div');
+            div.className = 'product-card';
+            div.onclick = () => window.location.href = `product-detail.html?id=${product.id}`;
+            div.innerHTML = `
+                <div class="product-card-image-wrapper">
+                    <img src="${product.images[0]}" alt="${product.name}" class="product-card-image">
+                    ${product.label ? `<span class="product-badge badge-${product.label.toLowerCase()}">${product.label}</span>` : ''}
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-title">${product.name}</h3>
+                    <div class="product-card-price">${utils.formatCurrency(product.price)}</div>
+                    <div class="product-card-actions">
+                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); addToCartFromRelated(${product.id})">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); addToWishlistFromRelated(${product.id})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            return div;
+        }
+
+        // Setup image zoom
+        function setupImageZoom() {
+            const mainImage = document.getElementById('mainImage');
+            
+            mainImage.addEventListener('click', () => {
+                // Simple zoom implementation
+                if (mainImage.style.cursor === 'zoom-out') {
+                    mainImage.style.transform = 'scale(1)';
+                    mainImage.style.cursor = 'zoom-in';
+                } else {
+                    mainImage.style.transform = 'scale(1.5)';
+                    mainImage.style.cursor = 'zoom-out';
+                }
+            });
+        }
+
+        // Add to cart from related products
+        function addToCartFromRelated(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (product) {
+                shopease.cartManager.addItem(product, 1);
+                shopease.utils.showNotification(`${product.name} added to cart!`, 'success');
+            }
+        }
+
+        // Add to wishlist from related products
+        function addToWishlistFromRelated(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (product) {
+                shopease.wishlistManager.addItem(product);
+            }
+        }
+
+        // Setup rating input
+        function setupRatingInput() {
+            const stars = document.querySelectorAll('.rating-input i');
+            let selectedRating = 0;
+            
+            stars.forEach((star, index) => {
+                star.addEventListener('click', () => {
+                    selectedRating = index + 1;
+                    updateRatingDisplay(selectedRating);
+                });
+                
+                star.addEventListener('mouseenter', () => {
+                    updateRatingDisplay(index + 1);
+                });
+            });
+            
+            document.querySelector('.rating-input').addEventListener('mouseleave', () => {
+                updateRatingDisplay(selectedRating);
+            });
+        }
+
+        // Update rating display
+        function updateRatingDisplay(rating) {
+            const stars = document.querySelectorAll('.rating-input i');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('far');
+                    star.classList.add('fas');
+                    star.style.color = '#fbbf24';
+                } else {
+                    star.classList.remove('fas');
+                    star.classList.add('far');
+                    star.style.color = '#d1d5db';
+                }
+            });
+        }
+
+        // Get color code
+        function getColorCode(colorName) {
+            const colorMap = {
+                'Black': '#000000',
+                'White': '#ffffff',
+                'Silver': '#c0c0c0',
+                'Gold': '#ffd700',
+                'Rose Gold': '#e0bfb8',
+                'Blue': '#0000ff',
+                'Red': '#ff0000',
+                'Green': '#008000'
+            };
+            return colorMap[colorName] || '#cccccc';
+        }
+    </script>
+</body>
+</html>

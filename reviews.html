@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews - ShopEase Kenya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/shared.css">
+    <style>
+        .reviews-container {
+            padding: 2rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .reviews-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111827;
+        }
+        
+        .reviews-summary {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .rating-overview {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .rating-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        
+        .rating-stars {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .rating-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .bar-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            min-width: 60px;
+        }
+        
+        .bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            min-width: 100px;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 4px;
+        }
+        
+        .write-review-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .write-review-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .review-form {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .review-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .review-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .reviewer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+        
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .review-date {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .review-content {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .review-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .review-image {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .review-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .helpful-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-light);
+        }
+        
+        .helpful-text {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .helpful-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .helpful-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .helpful-btn:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .helpful-btn.selected {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .page-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .page-btn:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .review-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        @media (max-width: 768px) {
+            .reviews-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1.5rem;
+            }
+            
+            .rating-overview {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .review-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" style="background: white; padding: 1rem 0; box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100;">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <a href="index.html" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">ShopEase</a>
+                <nav style="display: flex; align-items: center; gap: 1rem;">
+                    <a href="account.html" class="btn btn-outline">
+                        <i class="fas fa-user"></i> Account
+                    </a>
+                    <a href="wishlist.html" class="btn btn-outline">
+                        <i class="fas fa-heart"></i> Wishlist <span class="wishlist-count">0</span>
+                    </a>
+                    <a href="cart.html" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">0</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="reviews-container">
+        <div class="reviews-header">
+            <h1 class="reviews-title">Product Reviews</h1>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <select id="productSelector" onchange="selectProduct()" style="padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 6px; background: white; color: #111827;">
+                    <option value="">Select a product to view reviews</option>
+                </select>
+                <button class="write-review-btn" onclick="showReviewForm()">
+                    <i class="fas fa-pen"></i> Write a Review
+                </button>
+            </div>
+        </div>
+        
+        <div id="productInfo" style="display: none; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <img id="selectedProductImage" src="" alt="" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;">
+                <div>
+                    <h3 id="selectedProductName" style="margin: 0 0 0.5rem 0; color: #111827;"></h3>
+                    <p id="selectedProductPrice" style="margin: 0; color: #2563eb; font-weight: 600;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="reviewsSummary" class="reviews-summary" style="display: none;">
+            <div class="rating-overview">
+                <div class="rating-number" id="averageRating">4.5</div>
+                <div class="rating-stars" id="ratingStars">
+                    <i class="fas fa-star" style="color: #fbbf24; font-size: 1.5rem;"></i>
+                    <i class="fas fa-star" style="color: #fbbf24; font-size: 1.5rem;"></i>
+                    <i class="fas fa-star" style="color: #fbbf24; font-size: 1.5rem;"></i>
+                    <i class="fas fa-star" style="color: #fbbf24; font-size: 1.5rem;"></i>
+                    <i class="fas fa-star-half-alt" style="color: #fbbf24; font-size: 1.5rem;"></i>
+                </div>
+                <div class="rating-bars" id="ratingBars">
+                    <div class="rating-bar">
+                        <span class="bar-label">5 Stars</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="bar-label">4 Stars</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 10%;"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="bar-label">3 Stars</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="bar-label">2 Stars</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 1%;"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="bar-label">1 Star</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 1%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rating-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalReviews">0</div>
+                    <div class="stat-label">Total Reviews</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="recommendPercentage">89%</div>
+                    <div class="stat-label">Would Recommend</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="verifiedPercentage">95%</div>
+                    <div class="stat-label">Verified Purchases</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Review Form -->
+        <div class="review-form" id="reviewForm" style="display: none;">
+            <h3 style="margin-bottom: 1.5rem;">Write Your Review</h3>
+            <div class="form-row">
+                <div>
+                    <label class="form-label">Your Name</label>
+                    <input type="text" class="form-control" id="reviewerName" placeholder="Enter your name">
+                </div>
+                <div>
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="reviewerEmail" placeholder="your.email@example.com">
+                </div>
+            </div>
+            <div class="form-row">
+                <label class="form-label">Rating</label>
+                <select class="form-control" id="reviewRating">
+                    <option value="">Select Rating</option>
+                    <option value="5">5 Stars - Excellent</option>
+                    <option value="4">4 Stars - Very Good</option>
+                    <option value="3">3 Stars - Good</option>
+                    <option value="2">2 Stars - Fair</option>
+                    <option value="1">1 Star - Poor</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label class="form-label">Your Review</label>
+                <textarea class="form-control" id="reviewText" rows="4" placeholder="Share your experience with this product..."></textarea>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-outline" onclick="hideReviewForm()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitReview()">Submit Review</button>
+            </div>
+        </div>
+        
+        <!-- Reviews List -->
+        <div class="review-list" id="reviewsList">
+            <!-- Sample reviews will be loaded here -->
+        </div>
+        
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="page-btn" onclick="goToPage(1)">1</button>
+            <button class="page-btn active" onclick="goToPage(2)">2</button>
+            <button class="page-btn" onclick="goToPage(3)">3</button>
+            <button class="page-btn" onclick="goToPage(4)">4</button>
+            <button class="page-btn" onclick="goToPage(5)">5</button>
+        </div>
+        
+        <!-- Review Statistics -->
+        <div class="review-stats">
+            <div class="stat-card">
+                <span class="stat-number">1,247</span>
+                <span class="stat-label">Total Reviews</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">89%</span>
+                <span class="stat-label">Would Recommend</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">4.2</span>
+                <span class="stat-label">Average Rating</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">342</span>
+                <span class="stat-label">Verified Purchases</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #1c1c1c; color: white; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p>&copy; 2024 ShopEase Kenya. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/shared.js"></script>
+    <script>
+        // All 40 products from the main site
+        const allProducts = [
+            {id:1,name:"Smart Watch",price:1500,category:"electronics",label:"New",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/69/2538771/1.jpg?9883"]},
+            {id:2,name:"Bluetooth Headphones",price:2000,category:"electronics",label:"Hot",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/14/9423523/1.jpg?8208"]},
+            {id:3,name:"Android Smartphone",price:20000,category:"electronics",label:"Discount",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/03/3579423/1.jpg?4968"]},
+            {id:4,name:"Laptop Backpack",price:900,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/97/2843523/1.jpg?3193"]},
+            {id:5,name:"Bluetooth Speaker",price:1200,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/40/3923523/1.jpg?9858"]},
+            {id:6,name:"Wireless Mouse",price:600,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/86/2617523/1.jpg?0901"]},
+            {id:7,name:"Keyboard",price:1400,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/38/5915501/1.jpg?5771"]},
+            {id:8,name:"Power Bank",price:2500,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/23/7696742/1.jpg?0380"]},
+            {id:9,name:"Earbuds",price:450,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/01/9176113/1.jpg?4511"]},
+            {id:10,name:"Smart TV",price:16700,category:"electronics",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/64/0098213/1.jpg?7945"]},
+            {id:11,name:"Sneakers",price:1000,category:"fashion",label:"Hot",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/02/6645203/1.jpg?5798"]},
+            {id:12,name:"Handbag",price:2500,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/65/9545523/1.jpg?3037"]},
+            {id:13,name:"Shirt",price:350,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/44/643274/1.jpg?6572"]},
+            {id:14,name:"Dress",price:750,category:"fashion",label:"New",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/14/590243/1.jpg?2733"]},
+            {id:15,name:"Jeans",price:1400,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/37/7893603/1.jpg?1986"]},
+            {id:16,name:"Hoodie",price:1000,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/42/946934/1.jpg?4411"]},
+            {id:17,name:"Leather Shoes",price:1900,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/96/8889423/1.jpg?1293"]},
+            {id:18,name:"Cap",price:250,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/73/6639323/1.jpg?0017"]},
+            {id:19,name:"Sandals",price:850,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/18/0784292/1.jpg?7724"]},
+            {id:20,name:"Belt",price:350,category:"fashion",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/65/2928522/1.jpg?6312"]},
+            {id:21,name:"Electric Kettle",price:550,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/29/5727503/1.jpg?9396"]},
+            {id:22,name:"Blender",price:1700,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/80/3727503/1.jpg?5728"]},
+            {id:23,name:"Gas Cooker",price:18999,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/46/9162523/1.jpg?6610"]},
+            {id:24,name:"Cookware Set",price:8000,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/60/1908523/1.jpg?9852"]},
+            {id:25,name:"Rice Cooker",price:6500,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/68/8502813/1.jpg?2730"]},
+            {id:26,name:"Sofa Set",price:30000,category:"home",images:["https://pictures-kenya.jijistatic.com/80940659_MzAwLTQwMC05OTBhMzkyYTk2LTE.webp"]},
+            {id:27,name:"Coffee Table",price:7500,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/21/7982523/1.jpg?4180"]},
+            {id:28,name:"Wall Clock",price:800,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/76/9518523/1.jpg?2550"]},
+            {id:29,name:"Lamp",price:2499,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/78/0420752/1.jpg?1292"]},
+            {id:30,name:"Carpet",price:2999,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/76/3843823/1.jpg?8345"]},
+            {id:31,name:"Curtains",price:1500,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/83/4711803/1.jpg?7792"]},
+            {id:32,name:"Office Chair",price:6500,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/45/2136713/1.jpg?0620"]},
+            {id:33,name:"Desk",price:5500,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/19/0134523/1.jpg?6025"]},
+            {id:34,name:"Mirror",price:250,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/38/5357523/1.jpg?9096"]},
+            {id:35,name:"Bookshelf",price:1200,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/74/1217503/1.jpg?1789"]},
+            {id:36,name:"Dining Table",price:15000,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/56/2560623/1.jpg?8814"]},
+            {id:37,name:"Vacuum Cleaner",price:5000,category:"home",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/62/2075523/1.jpg?4802"]},
+            {id:38,name:"Air Fryer",price:4000,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/89/8647523/1.jpg?8128"]},
+            {id:39,name:"Juicer",price:1000,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/41/8906523/1.jpg?4761"]},
+            {id:40,name:"Microwave Oven",price:7500,category:"kitchen",images:["https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/84/1528813/1.jpg?8753"]}
+        ];
+
+        // Generate reviews for each product
+        function generateProductReviews(product) {
+            const reviewTemplates = {
+                electronics: [
+                    { name: "Tech Enthusiast", rating: 5, text: "Excellent quality! Perfect for my needs. Highly recommend this product." },
+                    { name: "Digital Nomad", rating: 4, text: "Good value for money. Works as expected." },
+                    { name: "Gadget Guru", rating: 5, text: "Amazing features! Very satisfied with this purchase." },
+                    { name: "Tech Savvy", rating: 4, text: "Solid performance. Good build quality." },
+                    { name: "Digital Pro", rating: 5, text: "Outstanding quality! Best purchase this year." }
+                ],
+                fashion: [
+                    { name: "Style Expert", rating: 5, text: "Perfect fit! Love the quality and design." },
+                    { name: "Fashion Forward", rating: 4, text: "Great style! Fits perfectly." },
+                    { name: "Trendsetter", rating: 5, text: "Excellent quality! Will buy again." },
+                    { name: "Style Maven", rating: 4, text: "Good quality, looks great." },
+                    { name: "Fashionista", rating: 5, text: "Amazing product! Highly recommend." }
+                ],
+                kitchen: [
+                    { name: "Home Chef", rating: 5, text: "Perfect for my kitchen! Makes cooking so much easier." },
+                    { name: "Cooking Pro", rating: 4, text: "Good quality, works perfectly." },
+                    { name: "Kitchen Master", rating: 5, text: "Best purchase! Highly recommend." },
+                    { name: "Foodie", rating: 4, text: "Great appliance! Very satisfied." },
+                    { name: "Chef's Choice", rating: 5, text: "Excellent quality! Very happy." }
+                ],
+                home: [
+                    { name: "Home Decorator", rating: 5, text: "Beautiful piece! Perfect for my home." },
+                    { name: "Interior Designer", rating: 4, text: "Good quality, looks great." },
+                    { name: "Home Stylist", rating: 5, text: "Excellent product! Very satisfied." },
+                    { name: "Decor Expert", rating: 4, text: "Great quality, looks amazing." },
+                    { name: "Home Enthusiast", rating: 5, text: "Best purchase! Very happy." }
+                ]
+            };
+
+            const templates = reviewTemplates[product.category] || reviewTemplates.electronics;
+            const reviews = templates.map((template, index) => ({
+                id: index + 1,
+                name: template.name,
+                date: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                rating: template.rating,
+                verified: Math.random() > 0.3,
+                helpful: Math.floor(Math.random() * 20) + 1,
+                text: template.text,
+                images: []
+            }));
+
+            return reviews;
+        }
+
+        // Store reviews for all products
+        const allProductReviews = {};
+        allProducts.forEach(product => {
+            allProductReviews[product.id] = generateProductReviews(product);
+        });
+
+        let currentProduct = null;
+        let currentPage = 1;
+        const reviewsPerPage = 3;
+        let currentReviews = [];
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProductSelector();
+            updateCartCount();
+            updateWishlistCount();
+            
+            // Check if product ID is in URL
+            const urlProductId = shopease.utils.getUrlParam('product');
+            if (urlProductId) {
+                document.getElementById('productSelector').value = urlProductId;
+                selectProduct();
+            }
+        });
+
+        // Load product selector
+        function loadProductSelector() {
+            const selector = document.getElementById('productSelector');
+            
+            // Group products by category
+            const categories = {};
+            allProducts.forEach(product => {
+                if (!categories[product.category]) {
+                    categories[product.category] = [];
+                }
+                categories[product.category].push(product);
+            });
+            
+            // Add options grouped by category
+            Object.entries(categories).forEach(([category, products]) => {
+                const optgroup = document.createElement('optgroup');
+                optgroup.label = category.charAt(0).toUpperCase() + category.slice(1);
+                
+                products.forEach(product => {
+                    const option = document.createElement('option');
+                    option.value = product.id;
+                    option.textContent = `${product.name} - Ksh ${product.price.toLocaleString()}`;
+                    optgroup.appendChild(option);
+                });
+                
+                selector.appendChild(optgroup);
+            });
+        }
+
+        // Select product
+        function selectProduct() {
+            const productId = parseInt(document.getElementById('productSelector').value);
+            if (!productId) {
+                hideProductInfo();
+                return;
+            }
+            
+            currentProduct = allProducts.find(p => p.id === productId);
+            if (!currentProduct) return;
+            
+            showProductInfo();
+            loadProductReviews();
+            updateRatingSummary();
+        }
+
+        // Show product info
+        function showProductInfo() {
+            document.getElementById('productInfo').style.display = 'block';
+            document.getElementById('reviewsSummary').style.display = 'block';
+            document.getElementById('reviewsList').style.display = 'flex';
+            document.getElementById('reviewForm').style.display = 'none';
+            
+            document.getElementById('selectedProductImage').src = currentProduct.images[0];
+            document.getElementById('selectedProductImage').alt = currentProduct.name;
+            document.getElementById('selectedProductName').textContent = currentProduct.name;
+            document.getElementById('selectedProductPrice').textContent = `Ksh ${currentProduct.price.toLocaleString()}`;
+        }
+
+        // Hide product info
+        function hideProductInfo() {
+            document.getElementById('productInfo').style.display = 'none';
+            document.getElementById('reviewsSummary').style.display = 'none';
+            document.getElementById('reviewsList').style.display = 'none';
+            document.getElementById('reviewForm').style.display = 'none';
+        }
+
+        // Load product reviews
+        function loadProductReviews() {
+            currentReviews = allProductReviews[currentProduct.id] || [];
+            currentPage = 1;
+            displayReviews();
+            updatePagination();
+        }
+
+        // Display reviews
+        function displayReviews() {
+            const container = document.getElementById('reviewsList');
+            const startIndex = (currentPage - 1) * reviewsPerPage;
+            const endIndex = startIndex + reviewsPerPage;
+            const pageReviews = currentReviews.slice(startIndex, endIndex);
+            
+            if (pageReviews.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #6b7280;">
+                        <i class="fas fa-star" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                        <h3>No reviews yet</h3>
+                        <p>Be the first to review this product!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = pageReviews.map(review => `
+                <div class="review-item" style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem;">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar" style="width: 48px; height: 48px; border-radius: 50%; background: #2563eb; color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1.125rem;">
+                                ${review.name.charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                                <div class="reviewer-name" style="font-weight: 600; color: #111827;">${review.name}</div>
+                                <div class="review-date" style="color: #6b7280; font-size: 0.875rem;">${shopease.utils.formatDate(review.date)}</div>
+                            </div>
+                        </div>
+                        ${review.verified ? '<i class="fas fa-check-circle" style="color: #10b981; margin-left: 0.5rem;"></i>' : ''}
+                    </div>
+                    <div class="review-rating" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        ${generateStars(review.rating)}
+                    </div>
+                    <div class="review-content" style="color: #6b7280; line-height: 1.6; margin-bottom: 1rem;">
+                        ${review.text}
+                    </div>
+                    <div class="helpful-section" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                        <div class="helpful-text" style="color: #6b7280; font-size: 0.875rem;">Was this review helpful? (${review.helpful})</div>
+                        <div class="helpful-buttons" style="display: flex; gap: 0.5rem;">
+                            <button class="helpful-btn ${review.helpful > 0 ? 'selected' : ''}" onclick="markHelpful(${review.id}, true)" style="padding: 0.5rem 1rem; border: 1px solid #e5e7eb; background: white; border-radius: 6px; cursor: pointer; transition: all 0.2s ease;">
+                                <i class="fas fa-thumbs-up"></i> Yes (${review.helpful > 0 ? review.helpful : 0})
+                            </button>
+                            <button class="helpful-btn ${review.helpful === 0 ? 'selected' : ''}" onclick="markHelpful(${review.id}, false)" style="padding: 0.5rem 1rem; border: 1px solid #e5e7eb; background: white; border-radius: 6px; cursor: pointer; transition: all 0.2s ease;">
+                                <i class="fas fa-thumbs-down"></i> No (${review.helpful === 0 ? Math.abs(review.helpful) : 0})
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Generate star rating HTML
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    stars += '<i class="fas fa-star" style="color: #fbbf24; font-size: 1rem;"></i>';
+                } else {
+                    stars += '<i class="far fa-star" style="color: #fbbf24; font-size: 1rem;"></i>';
+                }
+            }
+            return stars;
+        }
+        
+        // Show review form
+        function showReviewForm() {
+            document.getElementById('reviewForm').style.display = 'block';
+            document.getElementById('reviewsList').style.display = 'none';
+        }
+        
+        // Hide review form
+        function hideReviewForm() {
+            document.getElementById('reviewForm').style.display = 'none';
+            document.getElementById('reviewsList').style.display = 'flex';
+        }
+        
+        // Submit review
+        function submitReview() {
+            const name = document.getElementById('reviewerName').value;
+            const email = document.getElementById('reviewerEmail').value;
+            const rating = document.getElementById('reviewRating').value;
+            const text = document.getElementById('reviewText').value;
+            
+            if (!name || !email || !rating || !text) {
+                shopease.utils.showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (!shopease.utils.validateEmail(email)) {
+                shopease.utils.showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Add review to list (in real app, this would be sent to server)
+            const newReview = {
+                id: Date.now(),
+                name,
+                email,
+                rating: parseInt(rating),
+                text,
+                date: new Date().toISOString(),
+                verified: false,
+                helpful: 0,
+                images: []
+            };
+            
+            reviews.unshift(newReview);
+            hideReviewForm();
+            loadReviews();
+            
+            shopease.utils.showNotification('Review submitted successfully!', 'success');
+            
+            // Clear form
+            document.getElementById('reviewerName').value = '';
+            document.getElementById('reviewerEmail').value = '';
+            document.getElementById('reviewRating').value = '';
+            document.getElementById('reviewText').value = '';
+        }
+        
+        // Mark review as helpful
+        function markHelpful(reviewId, isHelpful) {
+            const review = reviews.find(r => r.id === reviewId);
+            if (review) {
+                if (isHelpful) {
+                    review.helpful++;
+                } else {
+                    review.helpful = Math.max(0, review.helpful - 1);
+                }
+                loadReviews();
+            }
+        }
+        
+        // Pagination
+        function goToPage(page) {
+            currentPage = page;
+            loadReviews();
+            
+            // Update pagination buttons
+            document.querySelectorAll('.page-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index + 1 === page);
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadReviews();
+        });
+    </script>
+</body>
+</html>
